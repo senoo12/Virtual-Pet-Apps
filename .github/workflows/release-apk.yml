@@ -43,6 +43,17 @@ jobs:
           keyPassword=${{ secrets.KEY_PASSWORD }}
           EOF
 
+      - name: Verifikasi keystore
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          test -n "$KS_ALIAS" || { echo "::error::Secret KEY_ALIAS kosong/belum dibuat"; exit 1; }
+          test -n "$KS_PASS" || { echo "::error::Secret KEYSTORE_PASSWORD kosong/belum dibuat"; exit 1; }
+          ls -l android/app/mochi-release.jks
+          keytool -list -keystore android/app/mochi-release.jks -storepass "$KS_PASS" \
+            || { echo "::error::Keystore tidak terbaca: cek KEYSTORE_BASE64 dan KEYSTORE_PASSWORD"; exit 1; }
+
       - name: Tentukan versi
         id: ver
         run: |
