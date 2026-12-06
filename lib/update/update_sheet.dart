@@ -71,11 +71,14 @@ class _UpdateSheetState extends State<UpdateSheet> {
             break;
           case OtaStatus.DOWNLOAD_ERROR:
           case OtaStatus.INTERNAL_ERROR:
-          case OtaStatus.INSTALLATION_ERROR:
           case OtaStatus.CANCELED:
             _fail('Unduhan gagal. Cek internetmu lalu coba lagi.');
             break;
           default:
+            // Status lain yang bernama *_ERROR (beda antar versi ota_update) dianggap gagal.
+            if (e.status.name.endsWith('ERROR')) {
+              _fail('Pemasangan gagal. Coba lagi ya.');
+            }
             break;
         }
       },
