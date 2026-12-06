@@ -107,6 +107,7 @@ const Map<String, String> _itemArt = {
   'hoodie': 'hoodie',
   'kimono': 'jas',
   'jubah_super': 'jubah',
+  'jas': 'vampir', // Baju Vampir (id server 'jas'); kimono tetap pakai gambar 'jas'
   'sandal_jepit': 'selop',
   'sepatu_kets': 'sneaker',
   'sepatu_bot': 'bot',
